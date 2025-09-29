@@ -13,8 +13,14 @@ Output: False
 """
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
+    id=set()
+    for i in product_ids:
+    if i in id:
+        return True
+      id.add(i)
+    return False
+    #I chose a set because of the 0-1 lookup time.
+    #this is a quick and easy tracker due to the fact that sets do not allow duplicates.
 
 
 """
@@ -32,14 +38,19 @@ task_queue.remove_oldest_task() → "Email follow-up"
 
 class TaskQueue:
     def __init__(self):
-        # Your initialization here
-        pass
+        self.task = deque()
+    from collections import deque
 
     def add_task(self, task):
-        pass
+        self.queue.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if self.queue:
+            return self.queue.popleft()
+        return None
+    
+##I chose a deque because it allows for O(1) time complexity for both appending and popping from either end.
+##This is optimal for a queue structure where we frequently add to one end and remove from the other.
 
 
 """
@@ -57,10 +68,12 @@ tracker.get_unique_count() → 2
 
 class UniqueTracker:
     def __init__(self):
-        pass
+        self.unique_values = set()
 
     def add(self, value):
-        pass
+        self.unique_values.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.unique_values)
+    #I chose a set because it allows uniquness, allowing for efficient tracking of unique values.
+    #Adding to a set is O(1) on average, and getting the length is also O(1).
